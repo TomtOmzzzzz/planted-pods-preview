@@ -1,0 +1,53 @@
+/* Planning scroll-through: plan styles lifted from the finished scroll-through v3 by prepare_phf_section.py. Do not edit; rerun the script. */
+
+.ps-board .L{transition:opacity .7s ease, transform 1s cubic-bezier(.6,0,.2,1)}
+.ps-board svg text{font-family:"IBM Plex Mono",monospace}
+.ps-board .pl-edge{fill:none;stroke:#161A18;stroke-width:.075;stroke-linejoin:round}
+.ps-board .pl-thin{fill:none;stroke:#8E8A80;stroke-width:.03}
+.ps-board .pl-grey{fill:none;stroke:#B9B5AC;stroke-width:.025}
+.ps-board .pl-lab text{font-size:.5px;fill:#5C6461;text-anchor:middle;letter-spacing:.06px}
+.ps-board .pl-lab text.sm{font-size:.34px}
+.ps-board .pl-lab rect.lb{fill:#FFFFFF;opacity:.94}
+.ps-board .wiperect{transform:scaleX(0);transform-box:fill-box;transform-origin:left;transition:transform 1.8s cubic-bezier(.5,0,.3,1)}
+.ps-frame[data-step] .wiperect{transform:scaleX(1)}
+.ps-board .dim path{fill:none;stroke:#5C6461;stroke-width:.04}
+.ps-board .dim text,.ps-board .phflabel{font-size:.5px;fill:#5C6461;text-anchor:middle}
+.ps-board .phflabel{fill:#2F5F8F}
+.ps-board .eng,.ps-board .phf,.ps-board .calc,.ps-board .engcols{opacity:0}
+.ps-board .ebeams path{fill:none;stroke:#C0392B;stroke-width:.08;stroke-dasharray:.4 .3}
+.ps-board .arrows path{stroke:#C0392B;stroke-width:.09;fill:none}
+.ps-board .loads{font-size:.5px;fill:#C0392B;text-anchor:end}
+.ps-board .gl path{fill:none;stroke:#2F5F8F;stroke-width:.06;stroke-dasharray:.5 .3}
+.ps-board .bub circle{fill:#fff;stroke:#2F5F8F;stroke-width:.06}
+.ps-board .bub text{font-size:.5px;fill:#2F5F8F;text-anchor:middle}
+.ps-board .newpts .pt{fill:#B5793C;transform:scale(0);transform-box:fill-box;transform-origin:center;transition:transform .5s cubic-bezier(.3,1.6,.5,1) .6s}
+.ps-board .ec{fill:#C0392B;transition:transform 1s cubic-bezier(.6,0,.2,1) .2s, fill .4s ease .9s, opacity .5s}
+.ps-board .calc rect{fill:#073424}
+.ps-board .calc .c1{font-size:.5px;fill:#E4EBE7}
+.ps-board .calc .c2{font-size:.45px;fill:#C9D6CF}
+.ps-board .calc .tick{font-size:.8px;fill:#B5793C;text-anchor:end;opacity:0;transition:opacity .3s .9s}
+.ps-frame[data-step="2"] .eng,.ps-frame[data-step="2"] .engcols{opacity:1}
+.ps-frame[data-step="3"] .phf,.ps-frame[data-step="4"] .phf,.ps-frame[data-step="3"] .engcols,.ps-frame[data-step="4"] .engcols,.ps-frame[data-step="3"] .calc{opacity:1}
+.ps-frame[data-step="3"] .ec,.ps-frame[data-step="4"] .ec{transform:translate(var(--dx),var(--dy));fill:#B5793C}
+.ps-frame[data-step="3"] .ec.gone,.ps-frame[data-step="4"] .ec.gone{opacity:0}
+.ps-frame[data-step="3"] .newpts .pt,.ps-frame[data-step="4"] .newpts .pt{transform:scale(1)}
+.ps-frame[data-step="3"] .calc .tick{opacity:1}
+.ps-frame[data-step="3"] .dim,.ps-frame[data-step="4"] .dim,.ps-frame[data-step="4"] .phflabel{opacity:0}
+.ps-frame[data-step="4"] .arch,.ps-frame[data-step="4"] .phf,.ps-frame[data-step="4"] .engcols{opacity:.3}
+.ps-frame[data-step="4"] .pl-lab{opacity:0}
+.ps-board .arrows{animation:bob 1.8s ease-in-out infinite}
+
+
+
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-.15px)}}
+
+.ps-board .ps-pack{position:absolute;inset:auto 0 0 0;z-index:2;display:grid;grid-template-columns:repeat(3,1fr);align-items:stretch;gap:10px;padding:14px 4% 16px;background:var(--concrete);border-top:1px solid var(--line);opacity:0;transform:translateY(24px);transition:all .7s ease}
+.ps-frame[data-step="4"] .ps-pack{opacity:1;transform:none}
+.ps-card{background:var(--paper);border:1px solid var(--line);border-top:4px solid var(--green);padding:12px 14px 14px}
+.ps-card .mono{color:var(--oak-deep);font-size:10px}
+.ps-card h3{font-size:clamp(14px,1.25vw,19px);white-space:nowrap;color:var(--green);margin:4px 0 6px}
+.ps-card p{margin:0;font-size:13px;line-height:1.45;color:var(--steel)}
+.ps-card.rec{border-top-color:var(--oak)}
+.ps-board .ps-pack .ps-card:nth-child(2){transition-delay:.12s}
+.ps-board .ps-pack .ps-card:nth-child(3){transition-delay:.24s}
+
